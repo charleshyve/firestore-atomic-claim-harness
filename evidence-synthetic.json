@@ -1,0 +1,48 @@
+{
+  "run_id": "DEMO-RUN-001",
+  "mode": "synthetic",
+  "status": "PASS",
+  "started_utc": "2026-12-06T00:16:31.132163+00:00",
+  "finished_utc": "2026-12-06T00:16:33.562812+00:00",
+  "cost_usd": 0,
+  "production_writes": 0,
+  "reference_sheet_writes": 0,
+  "live_firestore_writes": 0,
+  "baseline": {
+    "rows": 44,
+    "next_row": 45,
+    "hash_stored": "6d8d1dc4f4f771956be8101ce24fc1155163b6f217f41520a4bd371f8d46e131",
+    "hash_stored_note": "sha256 of pretty JSON of the example reference dataset",
+    "hash_compact_json": "881ace248e360e9afa42c488a9601eae4e85209adcee9b0f812c7965cca3e97d",
+    "hash_compact_json_method": "sha256 of compact JSON of the example reference dataset"
+  },
+  "not_covered": {
+    "external_trigger": "OUT OF SCOPE \u2014 a separate event trigger is not covered by this harness",
+    "unattended_run": "OUT OF SCOPE \u2014 unattended execution on a separate runner is not covered here"
+  },
+  "results": {
+    "baseline_and_fixtures": {
+      "status": "PASS",
+      "detail": "reference rows 1-44 / next row 45 preserved verbatim (both fingerprints verified against the documented example dataset); ATOMIC + CRASH canonical payload sha256 match the fixture file; live targets rejected",
+      "baseline_rows": 44,
+      "baseline_next_row": 45
+    },
+    "atomic_claim": {
+      "status": "PASS",
+      "detail": "1 CLAIM_WON (worker-2) + 1 DUPLICATE_SUPPRESSED (409, worker-1); 1 sink row, COMMITTED state_version 2; stale loser effect write FAILED_PRECONDITION with 0 new rows; 0 torn records",
+      "winner": "worker-2",
+      "loser": "worker-1",
+      "sink_rows": 1
+    },
+    "crash_recovery": {
+      "status": "PASS",
+      "detail": "11A: reclaim is an idempotent duplicate, existing COMMITTED v2 row found, 1 row, no duplicate write. 11A-torn: sink row landed + claim PENDING reconciled to COMMITTED v2, still 1 row. 11B: post-lease takeover v2, zero rows pre-write, write once, COMMITTED v3, 1 row. Stale v1 writes FAILED_PRECONDITION in both subcases. Torn tail discarded (1), committed rows intact.",
+      "subcase_11a_sink_rows": 1,
+      "subcase_11b_sink_rows": 1
+    },
+    "synthetic_no_network": {
+      "status": "PASS",
+      "detail": "socket / http.client / urllib.request / urllib.error / ssl never imported in synthetic mode"
+    }
+  }
+}
